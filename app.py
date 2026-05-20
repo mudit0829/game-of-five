@@ -3046,7 +3046,7 @@ def external_store_wallet_history(userid):
                 "label": getattr(t, "label", "") or "",
                 "gametitle": getattr(t, "gametitle", "") or "",
                 "note": getattr(t, "note", "") or "",
-                "datetime": fmtist(getattr(t, "datetime", None) or getattr(t, "createdat", None), "%d %b %Y, %I:%M %p")
+                "datetime": fmt_ist(getattr(t, "datetime", None) or getattr(t, "createdat", None), "%d %b %Y, %I:%M %p")
                 if (getattr(t, "datetime", None) or getattr(t, "createdat", None)) else ""
             }
             for t in game_rows
@@ -3060,7 +3060,7 @@ def external_store_wallet_history(userid):
                 "label": getattr(s, "label", "") or "",
                 "note": getattr(s, "note", "") or "",
                 "reference": getattr(s, "reference", "") or "",
-                "createdat": fmtist(getattr(s, "createdat", None), "%d %b %Y, %I:%M %p") if getattr(s, "createdat", None) else ""
+                "createdat": fmt_ist(getattr(s, "createdat", None), "%d %b %Y, %I:%M %p") if getattr(s, "createdat", None) else ""
             }
             for s in store_rows
         ],
@@ -3071,7 +3071,7 @@ def external_store_wallet_history(userid):
                 "amount": int(getattr(w, "amount", 0) or 0),
                 "status": getattr(w, "status", "") or "",
                 "note": getattr(w, "note", "") or "",
-                "createdat": fmtist(getattr(w, "createdat", None), "%d %b %Y, %I:%M %p") if getattr(w, "createdat", None) else ""
+                "createdat": fmt_ist(getattr(w, "createdat", None), "%d %b %Y, %I:%M %p") if getattr(w, "createdat", None) else ""
             }
             for w in transfer_rows
         ]
