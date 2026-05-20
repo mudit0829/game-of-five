@@ -2615,7 +2615,7 @@ def api_store_wallet():
     )
 
 
-def ensurewalletforuser(user, startingbalance=0):
+def ensurewalletforuser(user, starting_balance=0):
     if not user:
         return None
     if getattr(user, "isadmin", False):
@@ -2633,9 +2633,9 @@ def ensurewalletforuser(user, startingbalance=0):
 
     if not wallet:
         if hasattr(Wallet, "userid"):
-            wallet = Wallet(userid=user.id, balance=int(startingbalance or 0))
+            wallet = Wallet(userid=user.id, balance=int(starting_balance or 0))
         elif hasattr(Wallet, "user_id"):
-            wallet = Wallet(user_id=user.id, balance=int(startingbalance or 0))
+            wallet = Wallet(user_id=user.id, balance=int(starting_balance or 0))
         else:
             raise Exception("Wallet model has neither 'userid' nor 'user_id'")
 
@@ -2645,7 +2645,7 @@ def ensurewalletforuser(user, startingbalance=0):
     return wallet
 
 
-def ensurestorewalletforuser(user, startingbalance=0):
+def ensurestorewalletforuser(user, starting_balance=0):
     if not user:
         return None
     if getattr(user, "isadmin", False):
@@ -2660,9 +2660,9 @@ def ensurestorewalletforuser(user, startingbalance=0):
 
     if not wallet:
         if hasattr(StoreWallet, "userid"):
-            wallet = StoreWallet(userid=user.id, balance=int(startingbalance or 0))
+            wallet = StoreWallet(userid=user.id, balance=int(starting_balance or 0))
         elif hasattr(StoreWallet, "user_id"):
-            wallet = StoreWallet(user_id=user.id, balance=int(startingbalance or 0))
+            wallet = StoreWallet(user_id=user.id, balance=int(starting_balance or 0))
         else:
             raise Exception("StoreWallet model has neither 'userid' nor 'user_id'")
 
@@ -2734,12 +2734,12 @@ def store_auth_register():
         if "ensure_wallet_for_user" in globals():
             ensure_wallet_for_user(user, starting_balance=0)
         elif "ensurewalletforuser" in globals():
-            ensurewalletforuser(user, startingbalance=0)
+            ensurewalletforuser(user, starting_balance=0)
 
         if "ensure_store_wallet_for_user" in globals():
             ensure_store_wallet_for_user(user, starting_balance=0)
         elif "ensurestorewalletforuser" in globals():
-            ensurestorewalletforuser(user, startingbalance=0)
+            ensurestorewalletforuser(user, starting_balance=0)
         return jsonify({
             "success": True,
             "message": "Registered successfully",
@@ -2795,12 +2795,12 @@ def store_auth_login():
         if "ensure_wallet_for_user" in globals():
             ensure_wallet_for_user(user, starting_balance=0)
         elif "ensurewalletforuser" in globals():
-            ensurewalletforuser(user, startingbalance=0)
+            ensurewalletforuser(user, starting_balance=0)
 
         if "ensure_store_wallet_for_user" in globals():
             ensure_store_wallet_for_user(user, starting_balance=0)
         elif "ensurestorewalletforuser" in globals():
-            ensurestorewalletforuser(user, startingbalance=0)
+            ensurestorewalletforuser(user, starting_balance=0)
 
         return jsonify({
             "success": True,
@@ -2868,8 +2868,8 @@ def external_credit_game_wallet():
     ).first()
 
     if existing_ref:
-        gamewallet = ensurewalletforuser(user, startingbalance=0)
-        storewallet = ensurestorewalletforuser(user, startingbalance=0)
+        gamewallet = ensurewalletforuser(user, starting_balance=0)
+        storewallet = ensurestorewalletforuser(user, starting_balance=0)
 
         return jsonify({
             "success": True,
@@ -2884,8 +2884,8 @@ def external_credit_game_wallet():
     totalcoins = cardvalue * quantity
 
     try:
-        gamewallet = ensurewalletforuser(user, startingbalance=0)
-        storewallet = ensurestorewalletforuser(user, startingbalance=0)
+        gamewallet = ensurewalletforuser(user, starting_balance=0)
+        storewallet = ensurestorewalletforuser(user, starting_balance=0)
 
         if not gamewallet:
             return jsonify({"success": False, "message": "Game wallet not found"}), 500
