@@ -94,7 +94,7 @@ if (redeemForm) {
     submitBtn.textContent = "Processing...";
 
     try {
-      const res = await fetch("/api/coins/redeem", {
+      const res = await fetch("/api/store/redeem-from-game", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ amount }),
