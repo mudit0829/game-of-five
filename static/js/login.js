@@ -1,4 +1,3 @@
-// Elements
 const loginForm = document.getElementById('loginForm');
 const usernameInput = document.getElementById('username');
 const passwordInput = document.getElementById('password');
@@ -9,14 +8,38 @@ const rememberMeCheckbox = document.getElementById('rememberMe');
 const loginButton = loginForm.querySelector('.login-button');
 const buttonTextEl = loginButton.querySelector('.button-text');
 
-// Toggle password visibility
+const memoryStore = {};
+
+function safeStorageGet(key) {
+  try {
+    return window.localStorage.getItem(key);
+  } catch (e) {
+    return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
+  }
+}
+
+function safeStorageSet(key, value) {
+  try {
+    window.localStorage.setItem(key, value);
+  } catch (e) {
+    memoryStore[key] = String(value);
+  }
+}
+
+function safeStorageRemove(key) {
+  try {
+    window.localStorage.removeItem(key);
+  } catch (e) {
+    delete memoryStore[key];
+  }
+}
+
 togglePassword.addEventListener('click', () => {
   const newType = passwordInput.type === 'password' ? 'text' : 'password';
   passwordInput.type = newType;
   togglePassword.classList.toggle('active');
 });
 
-// Show error helper
 function showError(msg) {
   if (!errorMessage) return;
   errorMessage.textContent = msg || 'Something went wrong';
@@ -26,7 +49,6 @@ function showError(msg) {
   }, 4000);
 }
 
-// Handle submit
 loginForm.addEventListener('submit', async (e) => {
   e.preventDefault();
 
@@ -56,16 +78,18 @@ loginForm.addEventListener('submit', async (e) => {
     const data = await response.json();
 
     if (response.ok && data.success) {
-      // save basic info
       if (rememberMe) {
-        localStorage.setItem('username', username);
+        safeStorageSet('username', username);
       } else {
-        localStorage.removeItem('username');
+        safeStorageRemove('username');
       }
 
-      localStorage.setItem('user_id', data.user_id);
+      if (data.user_id !== undefined && data.user_id !== null) {
+        safeStorageSet('user_id', data.user_id);
+      }
+
       if (data.token) {
-        localStorage.setItem('token', data.token);
+        safeStorageSet('token', data.token);
       }
 
       window.location.href = data.redirect || '/home';
@@ -81,9 +105,8 @@ loginForm.addEventListener('submit', async (e) => {
   }
 });
 
-// Prefill remembered username
 window.addEventListener('DOMContentLoaded', () => {
-  const saved = localStorage.getItem('username');
+  const saved = safeStorageGet('username');
   if (saved) {
     usernameInput.value = saved;
     rememberMeCheckbox.checked = true;
